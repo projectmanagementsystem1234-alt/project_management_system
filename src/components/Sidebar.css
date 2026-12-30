@@ -1,0 +1,308 @@
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #172554;
+    color: white;
+    padding: 15px;
+    z-index: 900;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Team Lead Panel Heading */
+
+.sidebar h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    padding-left: 10px;
+    flex-shrink: 0;
+}
+
+/* Sidebar Navigation */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    flex: 1;
+    gap: 5px;
+    min-height: min-content;
+}
+
+/* Menu Buttons */
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.menu-item svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.menu-item:hover {
+    background: #1e40af;
+}
+
+.menu-item.active {
+    background: #2563eb;
+}
+
+/* Sidebar Bottom Section */
+
+.sidebar-bottom {
+    flex-shrink: 0;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Help and Support Card */
+
+.sidebar-help {
+    background: #1e3a8a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+/* Help Heading */
+
+.help-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.help-heading svg {
+    color: #93c5fd;
+    flex-shrink: 0;
+}
+
+.help-heading h4 {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.sidebar-help p {
+    font-size: 13px;
+    color: #bfdbfe;
+    margin-bottom: 10px;
+}
+
+/* Get Help Button */
+
+.help-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 9px 12px;
+
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.help-btn:hover {
+    background: #3b82f6;
+}
+
+/* Logout Button */
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 8px;
+
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+
+    font-size: 16px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar-logout:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* Sidebar Scrollbar */
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
+
+/* Laptop Screens */
+
+@media (max-height: 850px) and (min-width: 769px) {
+
+    .sidebar {
+        padding: 12px;
+    }
+
+    .sidebar h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .sidebar-menu {
+        gap: 3px;
+    }
+
+    .menu-item {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .menu-item svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    .sidebar-help {
+        padding: 10px;
+        margin-bottom: 8px;
+    }
+
+    .sidebar-help p {
+        margin-bottom: 8px;
+    }
+
+    .sidebar-logout {
+        padding: 10px;
+    }
+}
+
+/* Small Laptop Screens */
+
+@media (max-height: 700px) and (min-width: 769px) {
+
+    .sidebar h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .menu-item {
+        padding: 7px 10px;
+        font-size: 15px;
+    }
+
+    .menu-item svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .sidebar-menu {
+        gap: 2px;
+    }
+
+    .sidebar-help {
+        padding: 8px;
+    }
+
+    .sidebar-help p {
+        margin-bottom: 6px;
+    }
+
+    .help-btn {
+        padding: 7px 10px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+
+    .sidebar-logout {
+        padding: 9px;
+    }
+}
+
+/* Tablet and Mobile Screens */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        bottom: auto;
+        width: 100%;
+        overflow: visible;
+        padding: 15px;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 400px) {
+
+    .sidebar-menu {
+        grid-template-columns: 1fr;
+    }
+}
