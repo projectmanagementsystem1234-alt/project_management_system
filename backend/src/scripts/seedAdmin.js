@@ -18,6 +18,8 @@ try {
   await Role.updateOne({ name: 'admin' }, { $set: { label: 'Administrator', permissions: ['*'], system: true } }, { upsert: true });
   await Role.updateOne({ name: 'manager' }, { $setOnInsert: { label: 'Manager', permissions: ['projects.read', 'tasks.manage'], system: true } }, { upsert: true });
   await Role.updateOne({ name: 'employee' }, { $setOnInsert: { label: 'Employee', permissions: ['projects.read', 'tasks.read'], system: true } }, { upsert: true });
+  await Role.updateOne({ name: 'super-admin' }, { $setOnInsert: { label: 'Super Admin', permissions: ['*'], system: true } }, { upsert: true });
+  await Role.updateOne({ name: 'team-lead' }, { $setOnInsert: { label: 'Team Lead', permissions: ['dashboard.view', 'projects.view', 'projects.create', 'projects.edit', 'tasks.view', 'tasks.create', 'tasks.edit', 'employees.view', 'reports.view', 'notifications.view'], system: true } }, { upsert: true });
   console.log(`Admin account ready: ${admin.email}`);
   await (await import('mongoose')).default.disconnect();
 } catch (error) {

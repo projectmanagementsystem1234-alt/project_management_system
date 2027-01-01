@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import nodemailer from 'nodemailer';
 import User from '../models/User.js';
 import PasswordReset from '../models/PasswordReset.js';
+import AuditLog from '../models/AuditLog.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
@@ -33,6 +34,31 @@ router.post('/login', limitLogin, async (req, res, next) => {
 
 router.get('/me', requireAuth, (req, res) => {
   res.json({ user: { id: req.user.id, name: req.user.name, email: req.user.email, role: req.user.role } });
+});
+
+router.put('/profile', requireAuth, async (req, res, next) => {
+  try {
+    const name = String(req.body.name || '').trim();
+    const email = String(req.body.email || '').trim().toLowerCase();
+    if (!name || !email) return res.status(400).json({ message: 'Name and email are required.' });
+    if (await User.exists({ email, _id: { $ne: req.user._id } })) return res.status(409).json({ message: 'This email address already belongs to another account.' });
+    const user = await User.findByIdAndUpdate(req.user._id, { $set: { name, email } }, { new: true, runValidators: true });
+    await AuditLog.create({ action: 'Administrator profile updated', details: 'The administrator name or email address was changed.', actor: user._id });
+    res.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+  } catch (error) { next(error); }
+});
+
+router.post('/change-password', requireAuth, async (req, res, next) => {
+  try {
+    const currentPassword = String(req.body.currentPassword || '');
+    const newPassword = String(req.body.newPassword || '');
+    if (newPassword.length < 10) return res.status(400).json({ message: 'Choose a password with at least 10 characters.' });
+    const user = await User.findById(req.user._id).select('+passwordHash');
+    if (!user || !await bcrypt.compare(currentPassword, user.passwordHash)) return res.status(400).json({ message: 'Current password is incorrect.' });
+    user.passwordHash = await bcrypt.hash(newPassword, 12); user.mustChangePassword = false; await user.save();
+    await AuditLog.create({ action: 'Account password changed', details: 'The administrator changed the account password.', actor: user._id });
+    res.json({ message: 'Password updated successfully.' });
+  } catch (error) { next(error); }
 });
 
 router.post('/logout', (req, res, next) => {
